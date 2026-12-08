@@ -3,6 +3,7 @@ import "./Office.scss";
 import { YMaps, Map, Placemark } from "@pbe/react-yandex-maps";
 
 import { Header } from "../../components/Header/Header";
+import { Form } from "../../components/Form/Form";
 import { CONTACTS } from "../../config/contacts";
 
 function Office() {
@@ -226,6 +227,7 @@ function Office() {
           </YMaps>
         </div>
       </section>
+      <Form scrolledThreshold={1600} />
     </>
   );
 }

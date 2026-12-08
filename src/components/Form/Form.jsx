@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import "./Form.scss";
 import PencilIcon from "../../assets/images/icons/pencil.svg";
-import { API_CONFIG } from "../../config/contacts";
+import { API_CONFIG, CONTACTS } from "../../config/contacts";
 
 function Form({ scrolledThreshold }) {
   const [name, setName] = useState("");
@@ -10,6 +10,7 @@ function Form({ scrolledThreshold }) {
   const [isVisible, setVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
+  const isPhoneComplete = phone.replace(/\D/g, "").length === 11;
 
   const checkVisible = () => {
     const scrolled = document.documentElement.scrollTop;
@@ -39,7 +40,10 @@ function Form({ scrolledThreshold }) {
   // Функция для форматирования номера телефона
   const formatPhoneNumber = (value) => {
     // Убираем все нецифровые символы
-    const phoneNumber = value.replace(/\D/g, "");
+    const digits = value.replace(/\D/g, "");
+    // Номер без кода страны (9001234567) дополняем семёркой, иначе первая цифра теряется
+    const phoneNumber =
+      digits === "" || /^[78]/.test(digits) ? digits : `7${digits}`;
 
     // Ограничиваем длину номера
     if (phoneNumber.length > 11) {
@@ -72,7 +76,7 @@ function Form({ scrolledThreshold }) {
     e.preventDefault();
 
     // Проверяем, что поля заполнены
-    if (!name.trim() || !phone.trim()) {
+    if (!name.trim() || !isPhoneComplete) {
       setSubmitStatus("error");
       return;
     }
@@ -158,7 +162,8 @@ function Form({ scrolledThreshold }) {
               }}
             >
               ❌ Ошибка при отправке. Пожалуйста, проверьте данные и попробуйте
-              снова.
+              снова или позвоните нам:{" "}
+              <a href={CONTACTS.phone.link}>{CONTACTS.phone.display}</a>
             </div>
           )}
 
@@ -168,6 +173,7 @@ function Form({ scrolledThreshold }) {
               type="text"
               value={name}
               placeholder="Ваше имя"
+              maxLength={100}
               onChange={(e) => setName(e.target.value)}
               required
               disabled={isLoading}
@@ -184,7 +190,7 @@ function Form({ scrolledThreshold }) {
             <button
               className="form-btn font-inter-regular"
               type="submit"
-              disabled={isLoading || !name.trim() || !phone.trim()}
+              disabled={isLoading || !name.trim() || !isPhoneComplete}
               style={{
                 opacity: isLoading ? 0.7 : 1,
                 cursor: isLoading ? "not-allowed" : "pointer",

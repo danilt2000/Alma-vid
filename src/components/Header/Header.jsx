@@ -90,7 +90,15 @@ function Header() {
         <a href={CONTACTS.phone.link} className="header-info__call">
           {CONTACTS.phone.display}
         </a>
-        <button className="header-info__btn" type="button">
+        <button
+          className="header-info__btn"
+          type="button"
+          onClick={() =>
+            document
+              .querySelector(".consultation-form")
+              ?.scrollIntoView({ behavior: "smooth" })
+          }
+        >
           Обратный звонок
         </button>
       </div>
